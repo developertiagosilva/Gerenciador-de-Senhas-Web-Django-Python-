@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Senhas Cadastradas</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f6f9; }
+        .container { max-width: 800px; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #dddddd; text-align: left; padding: 12px; }
+        th { background-color: #6c757d; color: white; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+        .back-link { display: inline-block; margin-bottom: 20px; text-decoration: none; color: #007bff; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="{% url 'cadastro_home' %}" class="back-link">← Voltar para o Cadastro</a>
+        <h2>Lista de Senhas Armazenadas (Banco de Dados)</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Site</th>
+                    <th>Login</th>
+                    <th>Senha</th>
+                    <th>Comentários</th>
+                    <th>Ações</th> </tr>
+            </thead>
+            <tbody>
+                {% for credencial in lista_senhas %}
+                <tr>
+                    <td>{{ credencial.site }}</td>
+                    <td>{{ credencial.login }}</td>
+                    <td><code>{{ credencial.senha }}</code></td>
+                    <td>{{ credencial.comentario|default:"-" }}</td>
+                    <td>
+                        <a href="{% url 'excluir_senha' credencial.id %}" 
+                        style="color: #dc3545; font-weight: bold; text-decoration: none;"
+                        onclick="return confirm('Tem certeza que deseja excluir esta senha?');">
+                        Excluir
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" style="text-align: center;">Nenhuma senha cadastrada ainda.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>

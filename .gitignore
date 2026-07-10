@@ -1,0 +1,31 @@
+# Ambiente Virtual Python
+.venv/
+venv/
+ENV/
+build/
+dist/
+
+# Arquivos gerados pelo PyInstaller
+*.spec
+
+# Banco de Dados Local (Não enviar se quiser que comece limpo no GitHub)
+db.sqlite3
+
+# Arquivos de Senhas Locais (Segurança)
+Cadastros_senha.txt
+
+# Arquivos Temporários e Caches do Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.tmp
+
+# Arquivos de Configuração de IDEs (VS Code / IntelliJ)
+.vscode/
+.idea/
+
+# Sistema Operacional
+Thumbs.db
+Desktop.ini
